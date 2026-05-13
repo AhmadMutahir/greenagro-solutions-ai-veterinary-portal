@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenAgro Solutions – Veterinary & Agricultural Pharmaceuticals</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #1a4731;
+    --green-mid: #2d6a4f;
+    --green-bright: #40916c;
+    --green-light: #74c69d;
+    --green-pale: #b7e4c7;
+    --green-mist: #f0faf4;
+    --white: #ffffff;
+    --cream: #fafcf9;
+    --text-dark: #0d2818;
+    --text-mid: #2d5a3d;
+    --text-light: #6b9b7e;
+    --gold: #d4a853;
+    --shadow: 0 4px 24px rgba(26,71,49,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,71,49,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--green-pale);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 70px;
+    box-shadow: 0 2px 16px rgba(26,71,49,0.07);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px; background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-deep); font-weight: 700; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-weight: 500; font-size: 0.92rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green-bright); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    color: white; border: none; padding: 10px 22px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.88rem;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(45,106,79,0.35); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--green-deep); border-radius: 2px; transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 50%, var(--green-bright) 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden; padding: 80px 40px 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(116,198,157,0.25) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-orb-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+  .hero-orb-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; animation-delay: 3s; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; padding: 8px 18px; border-radius: 50px; font-size: 0.82rem;
+    font-weight: 500; margin-bottom: 28px; backdrop-filter: blur(8px);
+  }
+  .hero-badge::before { content: '🌿'; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    color: white; line-height: 1.15; margin-bottom: 22px; font-weight: 800;
+  }
+  .hero h1 span { color: var(--green-pale); }
+  .hero p {
+    color: rgba(255,255,255,0.85); font-size: 1.1rem; line-height: 1.7;
+    margin-bottom: 36px; max-width: 520px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: white; color: var(--green-deep);
+    padding: 14px 30px; border-radius: 10px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.25s; display: inline-block;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 14px 30px; border-radius: 10px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.5); cursor: pointer;
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.12); border-color: white; }
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 52px; padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.2); flex-wrap: wrap;
+  }
+  .hero-stat { color: white; }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+  .hero-stat-label { font-size: 0.82rem; opacity: 0.7; margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; }
+  .section-label {
+    text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.78rem;
+    font-weight: 600; color: var(--green-bright); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--green-deep); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-desc { color: var(--text-light); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
+
+  /* FEATURES */
+  .features { background: var(--white); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px; margin-top: 56px;
+  }
+  .feature-card {
+    background: var(--green-mist); border-radius: 16px; padding: 32px;
+    border: 1px solid var(--green-pale); transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon { font-size: 2.4rem; margin-bottom: 18px; }
+  .feature-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green-deep); margin-bottom: 10px; }
+  .feature-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; }
+
+  /* PRODUCTS */
+  #products { background: var(--cream); }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 40px; }
+  .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filter-tab {
+    padding: 8px 20px; border-radius: 50px; border: 2px solid var(--green-pale);
+    background: white; color: var(--text-mid); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--green-mid); border-color: var(--green-mid); color: white;
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+  }
+  .product-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--green-pale); transition: all 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .product-img {
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #f0faf4, #e8f5ee);
+  }
+  .product-img img {
+    max-width: 90%; max-height: 90%; object-fit: contain;
+    transition: transform 0.3s;
+  }
+  .product-card:hover .product-img img { transform: scale(1.05); }
+  .product-img-placeholder {
+    font-size: 4rem; opacity: 0.5;
+  }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--green-mid); color: white;
+    font-size: 0.7rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 50px; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .product-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .product-cat { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green-bright); margin-bottom: 6px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--green-deep); margin-bottom: 10px; line-height: 1.3; }
+  .product-comp { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; flex: 1; }
+  .product-footer {
+    padding: 16px 22px; border-top: 1px solid var(--green-pale);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .product-pack { font-size: 0.78rem; color: var(--text-light); }
+  .product-btn {
+    background: var(--green-mist); color: var(--green-mid);
+    border: 1px solid var(--green-pale); border-radius: 8px;
+    padding: 8px 16px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+  }
+  .product-btn:hover { background: var(--green-mid); color: white; border-color: var(--green-mid); }
+  .hidden { display: none !important; }
+
+  /* SERVICES */
+  #services { background: var(--green-deep); }
+  #services .section-title { color: white; }
+  #services .section-label { color: var(--green-light); }
+  #services .section-desc { color: rgba(255,255,255,0.7); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 56px; }
+  .service-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 32px; transition: all 0.3s;
+  }
+  .service-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 20px; }
+  .service-card h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.15rem; margin-bottom: 12px; }
+  .service-card p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.6; }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 56px; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--green-mist), var(--green-pale));
+    border-radius: 24px; padding: 48px; text-align: center;
+    border: 1px solid var(--green-pale); position: relative;
+  }
+  .about-visual-icon { font-size: 5rem; margin-bottom: 16px; }
+  .about-visual h3 { font-family: 'Playfair Display', serif; color: var(--green-deep); font-size: 1.4rem; }
+  .about-visual p { color: var(--text-light); font-size: 0.9rem; margin-top: 10px; }
+  .about-items { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .about-item { display: flex; gap: 18px; align-items: flex-start; }
+  .about-item-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green-bright); margin-top: 6px; flex-shrink: 0; }
+  .about-item h4 { font-weight: 600; color: var(--green-deep); margin-bottom: 4px; }
+  .about-item p { color: var(--text-light); font-size: 0.88rem; line-height: 1.5; }
+  .partners-strip { display: flex; gap: 20px; margin-top: 48px; flex-wrap: wrap; }
+  .partner-badge {
+    background: var(--green-mist); border: 1px solid var(--green-pale);
+    border-radius: 10px; padding: 10px 20px; font-size: 0.85rem; font-weight: 600;
+    color: var(--green-mid); display: flex; align-items: center; gap: 8px;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 56px; }
+  .contact-info-items { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .contact-info-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-info-icon {
+    width: 44px; height: 44px; background: var(--green-mist);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0; border: 1px solid var(--green-pale);
+  }
+  .contact-info-item h4 { font-weight: 600; color: var(--green-deep); margin-bottom: 4px; }
+  .contact-info-item p { color: var(--text-light); font-size: 0.88rem; line-height: 1.5; }
+  .contact-form { background: white; border-radius: 20px; padding: 40px; border: 1px solid var(--green-pale); box-shadow: var(--shadow); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-mid); margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px; border-radius: 10px;
+    border: 2px solid var(--green-pale); background: var(--green-mist);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-dark);
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--green-bright); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%; background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    color: white; border: none; padding: 14px; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,106,79,0.35); }
+
+  /* CHATBOT */
+  .chat-fab {
+    position: fixed; bottom: 28px; right: 28px; z-index: 2000;
+    width: 62px; height: 62px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    border: none; cursor: pointer; box-shadow: 0 4px 24px rgba(45,106,79,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; transition: all 0.3s;
+    animation: fab-bounce 2s ease-in-out infinite;
+  }
+  @keyframes fab-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+  .chat-fab:hover { transform: scale(1.1) !important; animation: none; }
+  .chat-window {
+    position: fixed; bottom: 104px; right: 28px; z-index: 2000;
+    width: 380px; height: 520px; background: white;
+    border-radius: 20px; box-shadow: 0 16px 64px rgba(26,71,49,0.25);
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--green-pale); transition: all 0.35s;
+    transform-origin: bottom right;
+  }
+  .chat-window.hidden { transform: scale(0.85); opacity: 0; pointer-events: none; }
+  .chat-header {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    padding: 18px 22px; display: flex; align-items: center; gap: 14px;
+  }
+  .chat-avatar {
+    width: 40px; height: 40px; background: rgba(255,255,255,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .chat-header-info h4 { color: white; font-weight: 600; font-size: 0.95rem; }
+  .chat-header-info p { color: rgba(255,255,255,0.7); font-size: 0.78rem; }
+  .chat-online { width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; display: inline-block; margin-right: 6px; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .chat-close { margin-left: auto; background: none; border: none; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 1.3rem; }
+  .chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    background: var(--cream);
+  }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--green-pale); border-radius: 4px; }
+  .msg { display: flex; gap: 10px; align-items: flex-end; max-width: 100%; }
+  .msg.user { flex-direction: row-reverse; }
+  .msg-bubble {
+    max-width: 80%; padding: 12px 16px; border-radius: 16px; font-size: 0.87rem; line-height: 1.55;
+  }
+  .msg.bot .msg-bubble { background: white; color: var(--text-dark); border-bottom-left-radius: 4px; border: 1px solid var(--green-pale); }
+  .msg.user .msg-bubble { background: linear-gradient(135deg, var(--green-mid), var(--green-bright)); color: white; border-bottom-right-radius: 4px; }
+  .msg-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--green-mist); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+  .chat-typing { display: flex; gap: 5px; padding: 12px 16px; background: white; border-radius: 16px; border-bottom-left-radius: 4px; border: 1px solid var(--green-pale); width: fit-content; }
+  .chat-typing span { width: 8px; height: 8px; background: var(--green-pale); border-radius: 50%; animation: typing-dot 1.4s infinite; }
+  .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing-dot { 0%,80%,100%{transform:scale(1);background:var(--green-pale)} 40%{transform:scale(1.2);background:var(--green-bright)} }
+  .chat-input-area {
+    padding: 16px; border-top: 1px solid var(--green-pale);
+    display: flex; gap: 12px; background: white;
+  }
+  .chat-input {
+    flex: 1; padding: 12px 16px; border-radius: 10px;
+    border: 2px solid var(--green-pale); background: var(--green-mist);
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--green-bright); }
+  .chat-send {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: all 0.2s; color: white;
+  }
+  .chat-send:hover { transform: scale(1.05); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 3000;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: white; border-radius: 20px; max-width: 520px; width: 100%;
+    max-height: 85vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+  }
+  .modal-header {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+    padding: 24px 28px; border-radius: 20px 20px 0 0;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-header h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.3rem; }
+  .modal-header p { color: rgba(255,255,255,0.7); font-size: 0.82rem; margin-top: 4px; }
+  .modal-close { background: none; border: none; color: rgba(255,255,255,0.7); font-size: 1.4rem; cursor: pointer; }
+  .modal-body { padding: 28px; }
+  .modal-section { margin-bottom: 22px; }
+  .modal-section h4 { font-weight: 700; color: var(--green-deep); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .modal-section p { color: var(--text-light); font-size: 0.9rem; line-height: 1.6; }
+  .dosage-item { background: var(--green-mist); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; font-size: 0.88rem; color: var(--text-mid); border-left: 3px solid var(--green-bright); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,0.75);
+    padding: 60px 40px 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.3rem; margin-bottom: 14px; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { color: white; font-size: 0.9rem; font-weight: 600; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--green-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { font-size: 0.82rem; }
+  .footer-bottom .gold { color: var(--gold); font-weight: 600; }
+
+  /* LOAD ANIMATION */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .fade-up { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; }
+  .fade-up-2 { animation-delay: 0.25s; }
+  .fade-up-3 { animation-delay: 0.4s; }
+  .fade-up-4 { animation-delay: 0.55s; }
+
+  /* SUCCESS MSG */
+  .success-msg {
+    background: var(--green-mist); border: 1px solid var(--green-light);
+    border-radius: 10px; padding: 16px; color: var(--green-deep);
+    font-weight: 600; text-align: center; margin-top: 16px; display: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .chat-window { width: calc(100vw - 40px); right: 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🌿</div>
+    <span class="nav-logo-text">GreenAgro Solutions</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Quote</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up fade-up-1">Premier Veterinary Pharmaceuticals</div>
+    <h1 class="fade-up fade-up-2">Science-Driven <span>Animal Health</span> Solutions</h1>
+    <p class="fade-up fade-up-3">GreenAgro Solutions delivers European-grade veterinary pharmaceuticals and agricultural supplies to Pakistan's livestock and poultry industries — backed by world-class research and precision formulation.</p>
+    <div class="hero-btns fade-up fade-up-4">
+      <a href="#products" class="btn-primary">Browse Catalogue</a>
+      <a href="#contact" class="btn-outline">Consult Our Experts</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-4">
+      <div class="hero-stat"><div class="hero-stat-num">62+</div><div class="hero-stat-label">Premium Products</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">17+</div><div class="hero-stat-label">Years of Service</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Global Partners</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Why GreenAgro</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+      <h2 class="section-title">Built for Pakistan's<br>Farming Future</h2>
+      <p class="section-desc">Partnered with Spain's leading research institutions to deliver world-class animal health solutions directly to your farm.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>European R&D</h3>
+        <p>Formulations developed at our R&D center in Tarragona, Spain — backed by decades of scientific rigor and GMP certification.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Global Standards</h3>
+        <p>All products meet international pharmacopoeial standards (USP, BP, EU) ensuring consistent quality in every batch.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>Nationwide Distribution</h3>
+        <p>Reliable supply chain covering livestock and poultry farms across all provinces of Pakistan with prompt delivery.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👨‍⚕️</div>
+        <h3>Expert Consultancy</h3>
+        <p>Our team of qualified veterinary professionals provides tailored health programs and dosage guidance for your herd.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Product Catalogue</div>
+    <div class="products-header">
+      <div>
+        <h2 class="section-title">62+ Premium Veterinary<br>Pharmaceuticals</h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterProducts('all', this)">All Products</button>
+        <button class="filter-tab" onclick="filterProducts('antibiotic', this)">Antibiotics</button>
+        <button class="filter-tab" onclick="filterProducts('nutraceutical', this)">Nutraceuticals</button>
+        <button class="filter-tab" onclick="filterProducts('livestock', this)">Livestock</button>
+        <button class="filter-tab" onclick="filterProducts('vaccine', this)">Vaccines</button>
+        <button class="filter-tab" onclick="filterProducts('feed', this)">Feed Additives</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title" style="color:white">Comprehensive Animal<br>Health Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h3>Veterinary Consultancy</h3>
+        <p>Expert guidance on disease management, treatment protocols, and preventive health programs tailored to your farm's needs.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Product Distribution</h3>
+        <p>Nationwide import and distribution of pharmaceuticals, nutraceuticals, vaccines, and feed additives with cold-chain management.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Farm Health Audits</h3>
+        <p>Comprehensive biosecurity assessments and health monitoring to identify risks and optimize productivity across your operations.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3>Training & Education</h3>
+        <p>Hands-on workshops and educational programs for farm managers and veterinary staff on best practices and product usage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">About GreenAgro</div>
+    <h2 class="section-title">Rooted in Gujranwala,<br>Reaching Across Pakistan</h2>
+    <div class="about-grid">
+      <div>
+        <p class="section-desc">We are the exclusive Pakistan distributor for QAS International's premium veterinary pharmaceutical portfolio — partnered with Spain's Super's Diana and Ozone to deliver European-grade animal health solutions since 2008.</p>
+        <div class="about-items">
+          <div class="about-item">
+            <div class="about-item-dot"></div>
+            <div>
+              <h4>Production Facility</h4>
+              <p>State-of-the-art manufacturing at Plot 153/155, Mustafa Abad, Kamoki, District Gujranwala — producing over 62 pharmaceutical formulations.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-item-dot"></div>
+            <div>
+              <h4>R&D Partnership with Spain</h4>
+              <p>Collaborative research through our dedicated R&D center in Rasquera-4, Tortosa, Tarragona — bridging European innovation with Pakistani agriculture.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-item-dot"></div>
+            <div>
+              <h4>Regulatory Compliance</h4>
+              <p>All products are fully registered with Pakistan's Drug Regulatory Authority with proper registration numbers ensuring legal, safe supply.</p>
+            </div>
+          </div>
+        </div>
+        <div class="partners-strip">
+          <div class="partner-badge">🇪🇸 Super's Diana</div>
+          <div class="partner-badge">🇪🇸 Ozone</div>
+          <div class="partner-badge">🇩🇪 San Vet</div>
+          <div class="partner-badge">🇨🇳 Sinder</div>
+        </div>
+      </div>
+      <div>
+        <div class="about-visual">
+          <div class="about-visual-icon">🏭</div>
+          <h3>QAS International</h3>
+          <p>Manufacturing Excellence since 2008</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;">
+            <div style="background:white;border-radius:12px;padding:20px;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-deep);font-weight:700;">62+</div>
+              <div style="font-size:0.78rem;color:var(--text-light);margin-top:4px;">Products</div>
+            </div>
+            <div style="background:white;border-radius:12px;padding:20px;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-deep);font-weight:700;">17+</div>
+              <div style="font-size:0.78rem;color:var(--text-light);margin-top:4px;">Years Active</div>
+            </div>
+            <div style="background:white;border-radius:12px;padding:20px;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-deep);font-weight:700;">3</div>
+              <div style="font-size:0.78rem;color:var(--text-light);margin-top:4px;">Global Partners</div>
+            </div>
+            <div style="background:white;border-radius:12px;padding:20px;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green-deep);font-weight:700;">GMP</div>
+              <div style="font-size:0.78rem;color:var(--text-light);margin-top:4px;">Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Connect With Our<br>Expert Team</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="section-desc">Reach out for product inquiries, bulk orders, veterinary consultancy, or partnership opportunities. Our team is ready to assist.</p>
+        <div class="contact-info-items">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div><h4>Head Office</h4><p>Olivia Plaza, 1st Floor, Block A, Phase 2, Citi Housing, Gujranwala, Pakistan</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div><h4>Phone</h4><p>+92 55 4284177-88</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div><h4>Email</h4><p>info@greenagrosolutions.com</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🏭</div>
+            <div><h4>Production House</h4><p>Plot No. 153/155, Mustafa Abad, Tehsil Kamoki, District Gujranwala</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--green-deep);margin-bottom:24px;font-size:1.3rem;">Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Ahmed"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Khan"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="ahmed@farm.com"></div>
+        <div class="form-group"><label>Product Interest</label>
+          <select>
+            <option>Select a category...</option>
+            <option>Antibiotics / General (Poultry)</option>
+            <option>Antibiotics / General (Livestock)</option>
+            <option>Nutraceuticals (Poultry)</option>
+            <option>Livestock Products (Spain)</option>
+            <option>Feed Additives / Toxin Binders</option>
+            <option>Vaccines</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your requirements..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Send Message 📨</button>
+        <div class="success-msg" id="successMsg">✅ Thank you! We'll get back to you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🌿 GreenAgro Solutions</h3>
+        <p>Premier provider of veterinary pharmaceuticals and agricultural supplies. Empowering Pakistan's livestock and poultry industries through science, partnership, and precision.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Antibiotics</a></li>
+          <li><a href="#products">Nutraceuticals</a></li>
+          <li><a href="#products">Vaccines</a></li>
+          <li><a href="#products">Feed Additives</a></li>
+          <li><a href="#products">Livestock</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Partners</h4>
+        <ul>
+          <li><a href="#">Super's Diana (Spain)</a></li>
+          <li><a href="#">Ozone (Spain)</a></li>
+          <li><a href="#">San Vet (Germany)</a></li>
+          <li><a href="#">Sinder (China)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 GreenAgro Solutions. All rights reserved.</p>
+      <p>Powered by <span class="gold">QAS International</span> Partnership</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHAT FAB -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Ask our AI Assistant">🤖</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window hidden" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🌿</div>
+    <div class="chat-header-info">
+      <h4>GreenAgro AI Assistant</h4>
+      <p><span class="chat-online"></span>Online — Ask me anything</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      <div class="msg-icon">🌿</div>
+      <div class="msg-bubble">Hello! I'm GreenAgro's AI assistant. I can help you with product information, dosages, and veterinary advice. What would you like to know?</div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" placeholder="Ask about products, dosages..." onkeydown="if(event.key==='Enter') sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="modalName">Product Name</h3>
+        <p id="modalType">Oral Powder</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h4>Composition</h4>
+        <p id="modalComp">—</p>
+      </div>
+      <div class="modal-section">
+        <h4>Dosage & Administration</h4>
+        <div id="modalDosage"></div>
+      </div>
+      <div class="modal-section">
+        <h4>Pack Size</h4>
+        <p id="modalPack">—</p>
+      </div>
+      <div class="modal-section" id="modalRegSection">
+        <h4>Registration No.</h4>
+        <p id="modalReg">—</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── PRODUCT DATABASE (extracted from QAS catalogue PDF) ──
+const products = [
+  // ANTIBIOTICS - POULTRY
+  { id:1, name:"AMPROZONE-50", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    img:"https://via.placeholder.com/200x160/e8f5ee/2d6a4f?text=AMPROZONE-50",
+    emoji:"💊",
+    comp:"Each 100g powder contains: Amprolium HCl (USP)…….50 gm",
+    dosage:["1gm / 3-5 ltr of drinking water daily for 5 days."],
+    pack:"1 Kg", reg:"117078" },
+
+  { id:2, name:"AMPROZONE-90", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 1000g powder contains: Amprolium HCl (USP)…….900gm",
+    dosage:["1gm / 8 ltr of drinking water for 5 days."],
+    pack:"1 Kg", reg:"117077" },
+
+  { id:3, name:"ENC-ZONE 10", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 100ml Contains: Enrofloxacin (BP Vet)…….10 gm, Colistin Sulphate (BP)……50 MIU",
+    dosage:["Poultry: 1ml / 2ltr of drinking water for 3-5 days.", "Calves: 0.3 / kg B.W. for 3-5 days."],
+    pack:"1 Ltr", reg:"117054" },
+
+  { id:4, name:"FENICZONE-23", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 1000ml contains: Florfenicol…230gm, Colistin Sulphate (BP)……500 MIU",
+    dosage:["1ml / 1ltr of drinking water (50mg/kg B.W.) for 3-5 days."],
+    pack:"1 Ltr", reg:"117051" },
+
+  { id:5, name:"LC-ZONE", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each gm contains: Lincomycin as HCL (USP)…100mg, Colistin Sulphate (BP)……800,000 IU",
+    dosage:["Prevention: 1g / 3 ltr of drinking water for 3-5 days.", "Treatment: 1g / 2 ltr of drinking water for 3-5 days."],
+    pack:"1 Kg", reg:"117081" },
+
+  { id:6, name:"T.N ZONE-25", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each ml contains: Tilmicosin as Phosphate (USP)…250mg",
+    dosage:["0.3ml / 1 liter of drinking water for 3 days."],
+    pack:"1 & 5 ltr", reg:"117064" },
+
+  { id:7, name:"ENROZONE-20", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each ml contains: Enrofloxacin (BP Vet)…200mg",
+    dosage:["1ml / 4ltr of drinking water for 3-5 days (10-15mg/kg B.W.)", "In case of salmonellosis & respiratory infections continue treatment for at least 5 days."],
+    pack:"1 & 5 ltr", reg:"117065" },
+
+  { id:8, name:"TETRAZONE-C", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 1000gm contains: Tylosin tartrate (USP) 100gm, Doxycycline HCl (USP) 200gm, Colistin Sulphate (BP) 500 MIU, Bromhexine HCl (BP) 5gm",
+    dosage:["Prevention: 1gm / 4ltr of drinking water for 3-5 days.", "Treatment: 1gm / 2ltr of drinking water for 3-5 days."],
+    pack:"1 Kg", reg:"117088" },
+
+  { id:9, name:"ENTEROZONE-200", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 1000ml contains: Colistin Sulphate (BP)…2000MIU",
+    dosage:["1ml / 4 ltr of drinking water for 3-5 days."],
+    pack:"1 Ltr", reg:"117063" },
+
+  { id:10, name:"RELAXOZONE", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm powder contains: Bromhexine HCL (BP)…5 gm",
+    dosage:["Prevention: 1g / 10 liters of drinking water for 3-5 days.", "Treatment: 1g / 5 liters of drinking water for 5-7 days."],
+    pack:"1 Kg", reg:"117079" },
+
+  { id:11, name:"TACZONE", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Tiamulin hydrogen fumarate (USP) 10gm, Chlortetracycline hydrochloride (USP) 30gm",
+    dosage:["Treatment: 1g / 2-3 ltr of drinking water for 3-5 days.", "Prevention: 1g in 3-4 ltr of drinking water for 3-5 days.", "Egg production: 1g / 4-8ltr of drinking water continuously one week per month up to 52 weeks."],
+    pack:"1 Kg", reg:"117092" },
+
+  { id:12, name:"ENROZONE-10", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 100ml Contains: Enrofloxacin (BP Vet)…10 gm",
+    dosage:["Cattle/lambs: 0.3ml-0.5ml / 10kg B.W. for 3-5 days.", "Treatment: 100ml / 200 liters of drinking water for 3-5 days."],
+    pack:"1 Ltr", reg:"117066" },
+
+  { id:13, name:"ES-ZONE-300", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Sulphaclozine sodium (as Sulphachloropyrazine sodium monohydrate USP)…30gm",
+    dosage:["Chicken and turkeys: 1gm / ltr of drinking water."],
+    pack:"1 Kg", reg:"117076" },
+
+  { id:14, name:"SPECTIN-100", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each gram: Lincomycin as HCL (USP)…33.3mg, Spectinomycin as HCL (BP)…66.7mg",
+    dosage:["1gm / 1 ltr of drinking water for 5 to 7 days."],
+    pack:"1 Kg", reg:"117086" },
+
+  { id:15, name:"SPECTIN-1000", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each gram: Lincomycin as HCL (USP)…335mg, Spectinomycin as HCL (BP)…665mg",
+    dosage:["1gm / 1 ltr of drinking water for 5 to 7 days."],
+    pack:"1 Kg", reg:"117087" },
+
+  { id:16, name:"LINKZONE-40", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each gram: Lincomycin as HCL (USP)…400mg",
+    dosage:["Administer 3-6 mg/kg of B.W. for 7 consecutive days.", "Necrotic enteritis Prevention: 65-110g/ton of feed.", "Mycoplasma infections: 150gm / 2000ml drinking water for 7 days."],
+    pack:"1 Kg", reg:"117082" },
+
+  { id:17, name:"TETRAZONE-40", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Tylosin tartrate (USP) 20gm, Doxycycline HCl (USP) 40gm, Colistin Sulphate (BP) 10gm, Bromhexine HCl (BP) 2gm",
+    dosage:["Treatment: 1gm / 4 litres of drinking water for 3-5 days.", "Prevention: 1gm / 8 litres of drinking water for 3-5 days."],
+    pack:"1 Kg", reg:"117091" },
+
+  { id:18, name:"TRI-BIT", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100g: Neomycin as Sulphate (BP) 7g, Chlortetracycline HCl (USP) 8g, Colistin Sulphate (BP) 0.4g",
+    dosage:["Preventive: 1gm / 2ltr of drinking water for 3-5 days.", "Treatment: 1gm / 1ltr of drinking water for 3-5 days.", "Livestock: 5gm / 25kg B.W. for 3-5 days."],
+    pack:"1 Kg", reg:"118390" },
+
+  { id:19, name:"FOSFOZONE", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Fosfomycin Calcium (BP) 20gm, Tylosin Tartrate USP 10gm, Fructose (USP) 18gm, Sodium Phosphate (USP) 15gm, Magnesium Sulphate (USP) 10gm",
+    dosage:["160mg/Kg live body weight.", "Prevention: 1gm / 4ltr of drinking water for 3-5 days.", "Treatment: 1gm / 2ltr of drinking water for 3-5 days."],
+    pack:"1 Kg", reg:"122855" },
+
+  { id:20, name:"JOSAZONE", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Josamycin…18 MIU",
+    dosage:["Treatment: 2kg / ton of feed or 100g / 1.500kg B.W. for 10 days.", "Prevention: 1/2 treatment dose."],
+    pack:"1 Kg", reg:"125649" },
+
+  { id:21, name:"PCB-20", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 1kg: Paracetamol (BP) 20%, Vitamin E (USP) 12.5%, Vitamin C (BP) 5%, Sodium bicarbonate (BP) 12.5%, Potassium carbonate (BP) 12.5%",
+    dosage:["1gm / 2ltr of drinking water for 5 days."],
+    pack:"1 Kg", reg:"126055" },
+
+  { id:22, name:"TOLTRAZONE-3", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 1000ml: Toltrazuril…30gm",
+    dosage:["1ml / litre of drinking water for two consecutive days 24 hours continuously."],
+    pack:"1 Ltr", reg:"117060" },
+
+  { id:23, name:"TOLTRAZONE-2.5", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 1000ml: Toltrazuril…25gm",
+    dosage:["1ml / litre of drinking water for 2 days."],
+    pack:"1 Ltr", reg:"117061" },
+
+  // LIVESTOCK ANTIBIOTICS
+  { id:24, name:"ECTOZONE-96", type:"Oral Powder", cat:"antibiotic", badge:"Livestock",
+    emoji:"💊",
+    comp:"Each gram: Trichlorfon (USP)…960 mg",
+    dosage:["As per directions of veterinary doctor."],
+    pack:"1 Kg", reg:"117073" },
+
+  { id:25, name:"LEVOXYZONE", type:"Oral Drench", cat:"antibiotic", badge:"Livestock",
+    emoji:"🧴",
+    comp:"Each 100ml: Levamisole HCI (BP vet)…1.5 gm, Oxyclozanide (BP vet)…3.0 gm",
+    dosage:["Cattle & Buffalo: 5ml / 10kg B.W.", "Sheep & Goat: 1ml / 2kg B.W."],
+    pack:"1 Ltr", reg:"117069" },
+
+  { id:26, name:"WERMIZONE", type:"Oral Drench", cat:"livestock", badge:"Livestock",
+    emoji:"🧴",
+    comp:"Each ml: Levamisole HCL (BP vet)…15 mg",
+    dosage:["Cattle & Horse: 25ml / 50kg B.W.", "Sheep & Goat: 25ml / 15-25kg B.W."],
+    pack:"1 Ltr", reg:"117070" },
+
+  { id:27, name:"ATI-ZONE", type:"Oral Drench", cat:"livestock", badge:"Livestock",
+    emoji:"🧴",
+    comp:"Each 100ml: Albendazole (BP) 10gm, Tricalbendazole (BP) 12gm, Ivermectin (USP) 0.2gm",
+    dosage:["1ml / 10kg B.W."],
+    pack:"100ml, 1 ltr", reg:"119858" },
+
+  { id:28, name:"ALBENDZONE", type:"Oral Suspension", cat:"livestock", badge:"Livestock",
+    emoji:"🧴",
+    comp:"Each 100ml: Albendazole BP 2.5gm, Cobalt chloride 0.075gm, Sodium selenite BP 0.035gm",
+    dosage:["Sheep, Goat: 1ml / 5kg B.W.", "Cow, Buffalo, Horse: 1ml / 3-5kg B.W.", "Poultry: 2-3ml / kg B.W."],
+    pack:"5 Ltr", reg:"119859" },
+
+  { id:29, name:"SS-ZONE", type:"Oral Solution", cat:"livestock", badge:"Livestock",
+    emoji:"🧪",
+    comp:"Each ml: Sulphadimidine sodium (BP)…333 mg",
+    dosage:["Cattle, Horses, Sheep & Goat: 30ml / 50kg B.W.", "Poultry: 2.5ml / ltr of drinking water."],
+    pack:"1 Ltr", reg:"117071" },
+
+  { id:30, name:"O.X ZONE", type:"Oral Drench", cat:"livestock", badge:"Livestock",
+    emoji:"🧴",
+    comp:"Each ml: Oxfendazole (BP vet)…22.65 mg",
+    dosage:["Sheep & Goat: 1ml / 5kg B.W.", "Cattle & Camel: 1ml / 8kg B.W.", "Horse: 10ml / 22kg B.W."],
+    pack:"1 Ltr", reg:"117068" },
+
+  { id:31, name:"DI-SC ZONE", type:"Oral Drench", cat:"livestock", badge:"Livestock",
+    emoji:"🧴",
+    comp:"Each ml: Oxyclozanide (BP vet) 62.50mg, Oxfendazole (BP vet) 22.65mg, Cobalt sulphate 1.67mg, Sodium selenite (BP) 0.50mg",
+    dosage:["Sheep / Goat: 1ml / 4.5kg body weight.", "Cattle: 5ml / 25kg body weight."],
+    pack:"1 Ltr", reg:"119984" },
+
+  // NUTRACEUTICALS
+  { id:32, name:"SUPER MULTIVIT EXTRA", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Vitamin A 12 MIU, Vitamin D3 400,000 IU, Vitamin E 4g, Vitamin B1 1g, Vitamin B6 2g, Vitamin B12 0.6mg, Vitamin K3 1g, Vitamin B2 0.4g, Vitamin C, Calcium pantothenate 4g, Minerals",
+    dosage:["1ml / 4ltr of drinking water."],
+    pack:"1 Ltr", reg:"" },
+
+  { id:33, name:"SUPER HYDROXY D", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Each ml: 25-hydrocholecalciferol…7.4 µg",
+    dosage:["Preventive dose in Layers & Breeder: 1ml / 4L in drinking water for 5-7 days.", "Severe deficiency: 1ml / 2L in drinking water for 5-7 days.", "Broilers 14-19 Days: 1ml / 4L for 3 days."],
+    pack:"1, 5 Ltr", reg:"" },
+
+  { id:34, name:"HEPA-QAS", type:"Liver Tonic", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Each ml: Sorbitol 350mg, Carnitine hydrochloride 90mg, Choline chloride 60mg, Betaine 30mg, DL-methionine 25mg, Silybum marianum extract 20mg",
+    dosage:["Treatment: 1ml / 4ltr of drinking water for 3-5 days.", "Prevention: 1ml / 6ltr of drinking water."],
+    pack:"5 Ltr", reg:"" },
+
+  { id:35, name:"C-QAS 20%", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Each liter: Ascorbic acid (vitamin C)…200g",
+    dosage:["Poultry: 1ml / 10ltr drinking water for 3-5 days.", "Calves, cow, goat and sheep: 1ml / 50kg B.W. for 3-5 days."],
+    pack:"1 & 5 Ltr", reg:"" },
+
+  { id:36, name:"AD3ECK-QAS", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Each ml: Vitamin A 20,000 IU, Vitamin D3 5,000 IU, Vitamin E 15mg, Vitamin C 3.3mg, Vitamin K 1.6mg, Sodium chloride 5mg, Potassium chloride 3mg",
+    dosage:["Poultry: 1ml / 4ltr of drinking water.", "Prevention: 1ml / 6ltr of drinking water.", "Calves, Goat & Sheep: 1ml / 20Kg B.W. for 3-5 days."],
+    pack:"5 Ltr", reg:"" },
+
+  { id:37, name:"LY-QAS+", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Each ml: Lysozyme 40IU, Vitamin A 25,000IU, Vitamin D3 5,000IU, Vitamin E 15mg, Vitamin C 50mg, Passiflora incarnata extract 10mg, Valeriana officinalis extract 10mg, Magnesium chloride 20mg",
+    dosage:["Treatment: 1ml / 4ltr drinking water for 3-5 days.", "Prevention: 1ml / 6ltr of drinking water."],
+    pack:"1, 5 Ltr", reg:"" },
+
+  { id:38, name:"MENTAQAS+", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Each 100ml: Betaine 100gm, Sodium Chloride 20g, Magnesium Chloride 10g, Potassium Chloride 8g, Calcium Chloride 40g, Menthol 1ltr",
+    dosage:["Treatment: 1ml / 4 Liters in drinking water depending on severity of heat stress.", "Preventive: 1ml / 6 Litres of Drinking water."],
+    pack:"1, 5 Ltr", reg:"" },
+
+  { id:39, name:"VMC-813", type:"Oral Solution", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💉",
+    comp:"Vitamin D3 5,000IU, Calcium 35mg, Magnesium chloride 20.6mg, Zinc chloride 2.82mg, Manganese chloride 1.3mg",
+    dosage:["Layers Treatment: 1-2ltr / 1000ltr of drinking water for 3 days.", "Prevention: 1ltr / 1000ltr drinking water once a week from starting of lay.", "Broiler Treatment: 1-2ltr / 1000ltr of Drinking water for 3 days."],
+    pack:"5 Ltr", reg:"" },
+
+  { id:40, name:"AMOXIQAS", type:"Oral Powder", cat:"nutraceutical", badge:"Nutraceutical",
+    emoji:"💊",
+    comp:"Each g: Amoxicillin Trihydrate…700mg",
+    dosage:["Broilers: 15mg/kg bw/day, for 5 days.", "Fattening ducks: 20mg/kg bw/day, for 3 days.", "Fattening turkey: 15-20mg/kg bw/day, for 5 days."],
+    pack:"1 Kg", reg:"" },
+
+  // LIVESTOCK IMPORTED
+  { id:41, name:"VASPRO-100", type:"Feed Premix", cat:"livestock", badge:"Livestock",
+    emoji:"🌾",
+    comp:"Each kg: Zinc (glycine chelate) 41g, Manganese (glycine chelate) 17g, Copper (glycine chelate) 10g, Iodine (glycine chelate) 2.5g, Selenium (selenised yeast) 0.2g, Cobalt (cobalt acetate) 2.0g",
+    dosage:["Poultry dose: 12g / 50kg feed bag.", "Cow/buffalo: 8-10gm/head/day.", "Adult heifers: 5gm/head/day."],
+    pack:"25 Kg", reg:"" },
+
+  { id:42, name:"DIANAGLYCOL", type:"Oral Solution", cat:"livestock", badge:"Livestock",
+    emoji:"🧪",
+    comp:"Propylene glycol 900mg, Methionine 3mg, Choline chloride 4mg, Cyanocobalamin 5µg",
+    dosage:["Cattle: 200ml twice a day the first day and 100ml twice a day for three days.", "Sheep & Goat: 100ml once a day for 6 days."],
+    pack:"1 Ltr", reg:"" },
+
+  { id:43, name:"CMB+ Mineral Block", type:"Mineral Block", cat:"livestock", badge:"Livestock",
+    emoji:"🧱",
+    comp:"Sodium 38% max, Calcium 2.5% max, Magnesium 0.1% max, Iron 4000 ppm, Zinc 2000 ppm, Manganese 1500 ppm, Iodine 100 ppm, Cobalt 50 ppm, Selenium 10 ppm",
+    dosage:["As per veterinary physician."],
+    pack:"3.5 Kg", reg:"" },
+
+  { id:44, name:"OPTIMIZE-10", type:"Feed Supplement", cat:"livestock", badge:"Livestock",
+    emoji:"🌾",
+    comp:"Yeast (Saccharomyces cerevisiae) 2.1×10¹⁰ CFU/g",
+    dosage:["Dairy cows: 2-3gm/head/day.", "Growing Heifers: 0.5-1gm/head/day.", "Beef Cattle: 1-2gm/head/day.", "Sheep, Goat, Calves: 1gm/head/day."],
+    pack:"25 Kg", reg:"" },
+
+  { id:45, name:"POLIOVIN", type:"Vaccine", cat:"vaccine", badge:"Vaccine",
+    emoji:"💉",
+    comp:"Inactivated bacterial cultures: Cl. perfringens types A, C, D; Cl. novyi type B; Cl. septicum; Fusobacterium necrophorus 40 IU; Staphylococcus aureus; Arcanobacterium Pyogenes",
+    dosage:["Sheep & Goats: 2ml", "Cattle & Camels: 5ml"],
+    pack:"250 ml", reg:"126188" },
+
+  { id:46, name:"MEGLUVET", type:"Solution for Injection", cat:"livestock", badge:"Livestock",
+    emoji:"💉",
+    comp:"Each ml: Flunixin (Meglumine) 50mg, Phenol 4mg",
+    dosage:["Intravenous use.", "Cattle: Meat and offal 4 days withdrawal, Milk 24 hours.", "Horses: Meat & offal 4 days withdrawal."],
+    pack:"100 ml", reg:"" },
+
+  // FEED ADDITIVES
+  { id:47, name:"MYCONIL", type:"Feed Additive", cat:"feed", badge:"Feed Additive",
+    emoji:"🌾",
+    comp:"Almond Shell 10kg, Silicate Aluminium magnesium 15kg, Extract anise Q-S",
+    dosage:["Poultry & other species: 1-4kg / 1000kg of feed.", "Dairy calves: 1-2kg / 1000kg of feed.", "Dairy Cows: 10-50g/head/day.", "Sheeps & Goats: 5-10g/head/day."],
+    pack:"25 Kg", reg:"" },
+
+  { id:48, name:"QASLINK 4.4%", type:"Feed Additive", cat:"feed", badge:"Feed Additive",
+    emoji:"🌾",
+    comp:"Lincomycin HCL…4.4g per 100g",
+    dosage:["Improve weight gain: 50g / ton of feed for 7-10 days.", "Control of necrotic enteritis: 100g / ton of feed, for 7-10 days.", "Treatment: 250-500g / ton of feed, for 7-10 days."],
+    pack:"25 Kg", reg:"" },
+
+  { id:49, name:"QASTOX PLATINUM", type:"Feed Additive", cat:"feed", badge:"Feed Additive",
+    emoji:"🌾",
+    comp:"Mix of mono-oligosaccharides, Bentonite-montmorillonite, oil & artichoke extract",
+    dosage:["Cattle/cow: 5-10g/head/day.", "For all species: 0.5-1Kg / 1000Kg of Feed."],
+    pack:"25 Kg", reg:"" },
+
+  { id:50, name:"PRO-FOCID", type:"Feed Additive", cat:"feed", badge:"Feed Additive",
+    emoji:"🌾",
+    comp:"Formic acid and its salts maximum 50%, propionic acid and its salts maximum 35%, fumaric acid maximum 5% (total acid activity 66%)",
+    dosage:["Free flowing powder to be administered in feed.", "Dose: 0.5-3.0kg / 1000kg feed or material."],
+    pack:"25 Kg", reg:"" },
+
+  { id:51, name:"FORMPRO ACID PH+", type:"Oral Solution", cat:"feed", badge:"Feed Additive",
+    emoji:"🧪",
+    comp:"Carboxylic acid (Formic Acid 320000mg), Acetic Acid 150000mg, Citric Acid 50000mg, Lactic Acid 50000mg, Calcium Propionate 30000mg, Malic Acid 20000mg, Tartaric Acid 20000mg, Copper Sulphate 30000mg, Butyric Acid 10000mg",
+    dosage:["0.5-1 mL / 5 ltr of drinking water."],
+    pack:"25 Ltr", reg:"" },
+
+  // VACCINES
+  { id:52, name:"ANIVAC H9N2", type:"Inactivated Vaccine", cat:"vaccine", badge:"Vaccine",
+    emoji:"💉",
+    comp:"Inactivated oil emulsion vaccine containing influenza Virus A H9N2, >1024 HA units/dose before inactivation, Mineral oil 311mg",
+    dosage:["As per veterinary physician guidelines."],
+    pack:"500ml / 1000 doses", reg:"" },
+
+  { id:53, name:"ANIVAC FAdV 5", type:"Inactivated Vaccine", cat:"vaccine", badge:"Vaccine",
+    emoji:"💉",
+    comp:"Inactivated oil emulsion vaccine containing Fowl Adenovirus Serotypes 2, 4, 8a, 8b, and 11 — >10^6.5 TCID^50/dose before inactivation, Mineral oil 311mg",
+    dosage:["As per veterinary physician guidelines."],
+    pack:"500ml / 1000 doses", reg:"" },
+
+  { id:54, name:"ANIVAC Salm 3", type:"Inactivated Vaccine", cat:"vaccine", badge:"Vaccine",
+    emoji:"💉",
+    comp:"Inactivated oil emulsion vaccine containing Salmonella enteritidis, Salmonella gallinarium, Salmonella typhimurium — >10^8 CFU/dose before inactivation",
+    dosage:["As per veterinary physician guidelines."],
+    pack:"500ml / 1000 doses", reg:"" },
+
+  { id:55, name:"ANIVAC Bact 4", type:"Inactivated Vaccine", cat:"vaccine", badge:"Vaccine",
+    emoji:"💉",
+    comp:"Inactivated suspension vaccine containing Avibacterium paragallinarium, Escherichia coli, Gallibacterium anatis, Pasteurella multocida — all >10^8 CFU/dose",
+    dosage:["As per veterinary physician guidelines."],
+    pack:"500ml / 1000 doses", reg:"" },
+
+  { id:56, name:"ANIVAC Mg, Ms", type:"Inactivated Vaccine", cat:"vaccine", badge:"Vaccine",
+    emoji:"💉",
+    comp:"Inactivated suspension vaccine containing Mycoplasma gallisepticum and Mycoplasma synoviae — >10^7 CFU/dose before inactivation, Aluminium hydroxide",
+    dosage:["As per veterinary physician guidelines."],
+    pack:"500ml / 1000 doses", reg:"" },
+
+  { id:57, name:"XCELSIO WSP", type:"Water Soluble Powder", cat:"feed", badge:"Bacteriophage",
+    emoji:"🦠",
+    comp:"Anti-bacterial microorganism (bacteriophage) and probiotics targeting: Salmonella spp., E. coli, Staphylococcus aureus, Clostridium perfringens + Bacillus subtilis",
+    dosage:["Ruminant: 2g/head/day.", "Poultry: 200g/metric liter of drinking water.", "Dissolve in drinking water, milk replacer or direct oral administration."],
+    pack:"20 Kg", reg:"" },
+
+  { id:58, name:"CELTZ GH 110 – PWD", type:"Feed Additive", cat:"feed", badge:"1-Monoglycerides",
+    emoji:"🌾",
+    comp:"Monoglycerides, diglycerides and triglycerides of propionic, butyric, valeric, caproic, heptanoic, caprylic, nonanoic, capric and lauric acids — Concentration 44-49%",
+    dosage:["Poultry: 0.5-1.5kg per tonne of feed.", "Swine: 0.5-2.5kg per ton of feed."],
+    pack:"25 Kg", reg:"" },
+
+  { id:59, name:"RESPIZONE", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Bromhexine HCL (BP) 1gm, Tartaric Acid 15gm",
+    dosage:["Prevention: 1gm / 8 ltr of drinking water for 3-5 days.", "Treatment: 1gm / 4 ltr of drinking water for 3-5 days."],
+    pack:"1 Kg", reg:"122854" },
+
+  { id:60, name:"LEXOB", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 100gm: Lincomycin HCl (USP) 5gm, Spectinomycin (BP) 7.5gm, Spiramycin adipate (BP vet) 2.5gm, Bromhexine HCl (BP) 0.5gm",
+    dosage:["Provide 2gm/gallon of drinking water.", "Administer as the sole source first 5-7 days of life."],
+    pack:"1 Kg", reg:"118391" },
+
+  { id:61, name:"FRUSAZONE-4", type:"Oral Powder", cat:"antibiotic", badge:"Poultry",
+    emoji:"💊",
+    comp:"Each 1000gm: Sodium chloride (BP) 5gm, Magnesium Sulphate (BP) 35gm, Manganese Sulphate 1gm, Potassium chloride (BP) 4gm, Furosemide (BP) 20gm, Calcium carbonate (BP) 45gm",
+    dosage:["Preventive: 1gm/ltr of drinking water.", "Treatment: 2gm/ltr of drinking water."],
+    pack:"1 Kg", reg:"119861" },
+
+  { id:62, name:"T.S ZONE-48", type:"Oral Solution", cat:"antibiotic", badge:"Poultry",
+    emoji:"🧪",
+    comp:"Each 100ml: Trimethoprim (BP) 8gm, Sulphadiazine (BP) 40gm",
+    dosage:["1ml / 4.5 litres of drinking water for 7 days."],
+    pack:"1 Ltr", reg:"117058" },
+];
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        <span class="product-badge">${p.badge}</span>
+        <div style="font-size:5rem;opacity:0.6">${p.emoji}</div>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.type}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-comp">${p.comp.substring(0,100)}${p.comp.length>100?'…':''}</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-pack">📦 ${p.pack}${p.reg ? ` | Reg: ${p.reg}` : ''}</div>
+        <button class="product-btn" onclick="openModal(${p.id})">Details</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── MODAL ──
+function openModal(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalType').textContent = p.type;
+  document.getElementById('modalComp').textContent = p.comp;
+  document.getElementById('modalPack').textContent = p.pack;
+  document.getElementById('modalReg').textContent = p.reg || 'N/A';
+  document.getElementById('modalDosage').innerHTML = p.dosage.map(d => `<div class="dosage-item">• ${d}</div>`).join('');
+  document.getElementById('productModal').classList.add('show');
+}
+function closeModal() { document.getElementById('productModal').classList.remove('show'); }
+document.getElementById('productModal').addEventListener('click', function(e) { if(e.target===this) closeModal(); });
+
+// ── CHATBOT ──
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chatWindow');
+  if (chatOpen) { win.classList.remove('hidden'); } else { win.classList.add('hidden'); }
+}
+
+function addMessage(text, role) {
+  const container = document.getElementById('chatMessages');
+  const msg = document.createElement('div');
+  msg.className = `msg ${role}`;
+  msg.innerHTML = `
+    ${role==='bot'?'<div class="msg-icon">🌿</div>':''}
+    <div class="msg-bubble">${text}</div>
+    ${role==='user'?'<div class="msg-icon">👤</div>':''}
+  `;
+  container.appendChild(msg);
+  container.scrollTop = container.scrollHeight;
+}
+
+function showTyping() {
+  const container = document.getElementById('chatMessages');
+  const typing = document.createElement('div');
+  typing.className = 'msg bot'; typing.id = 'typingIndicator';
+  typing.innerHTML = `<div class="msg-icon">🌿</div><div class="chat-typing"><span></span><span></span><span></span></div>`;
+  container.appendChild(typing);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addMessage(text, 'user');
+  showTyping();
+
+  const productList = products.slice(0,20).map(p => `${p.name} (${p.type}): ${p.comp.substring(0,80)}`).join('\n');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `You are a helpful veterinary pharmaceutical assistant for GreenAgro Solutions, a premier distributor of QAS International products in Pakistan. You help farmers, veterinarians, and livestock owners with product inquiries.
+
+Key product categories available:
+- Antibiotics/General (Poultry & Livestock)
+- Nutraceuticals (imported from Spain - Super's Diana)
+- Livestock Products (imported from Spain - Ozone)
+- Feed Additives & Toxin Binders
+- Vaccines (ANIVAC from San Vet Germany, Pigeon vaccines, Bovine LSD vaccine)
+
+Sample products:
+${productList}
+
+Company info: GreenAgro Solutions, Gujranwala, Pakistan. Phone: +92 55 4284177-88, Email: info@greenagrosolutions.com
+
+Always recommend consulting a licensed veterinarian for specific treatment decisions. Be concise, helpful, and professional. Answer in 2-4 sentences max unless more detail is needed.`,
+        messages: [{ role: 'user', content: text }]
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.content?.map(c => c.text).join('') || "I'm sorry, I couldn't process that. Please try again or contact us directly.";
+    addMessage(reply, 'bot');
+  } catch (err) {
+    removeTyping();
+    addMessage("I'm having trouble connecting right now. Please call us at +92 55 4284177-88 or email info@greenagrosolutions.com for immediate assistance.", 'bot');
+  }
+}
+
+// ── FORM ──
+function submitForm() {
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 5000);
+}
+
+// ── NAV TOGGLE ──
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:white;padding:20px 40px;border-bottom:1px solid #b7e4c7;gap:16px;';
+  }
+}
+
+// ── INIT ──
+renderProducts('all');
+</script>
+</body>
+</html>
+<script>
+  // 1. Apni API Key yahan paste karein
+  const API_KEY = "AIzaSyDCqb7IPqxRlu4C8HeE3vWFSiD-clgA5hw"; 
+
+  const chatWindow = document.getElementById('chatWindow');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+
+  // Chat window kholne/band karne ka function
+  function toggleChat() {
+    chatWindow.classList.toggle('hidden');
+  }
+
+  // Message send karne ka main function
+  async function sendMessage() {
+    const message = chatInput.value.trim();
+    if (!message) return;
+
+    // User ka message screen par dikhana
+    appendMessage('user', message);
+    chatInput.value = '';
+
+    // Typing indicator dikhana
+    const typingIndicator = showTyping();
+
+    try {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ 
+            parts: [{ 
+              // System Instruction: Bot ko GreenAgro ka expert banana
+              text: `Context: You are "Ahmad Bot", an AI assistant for GreenAgro Solutions (a top veterinary and agri-pharma company in Pakistan). 
+                     Be professional, helpful, and expert in animal health and medicines. 
+                     User Question: ${message}` 
+            }] 
+          }]
+        })
+      });
+
+      const data = await response.json();
+      typingIndicator.remove(); // Typing khatam
+
+      if (data.candidates && data.candidates[0].content.parts[0].text) {
+        const botText = data.candidates[0].content.parts[0].text;
+        appendMessage('bot', botText);
+      } else {
+        appendMessage('bot', "Maaf kijiye, main abhi jawab nahi de pa raha.");
+      }
+
+    } catch (error) {
+      typingIndicator.remove();
+      console.error("Error:", error);
+      appendMessage('bot', "Connection error! Please check your internet or API key.");
+    }
+  }
+
+  // UI mein message add karne ka helper function
+  function appendMessage(sender, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `msg ${sender}`;
+    msgDiv.innerHTML = `
+      <div class="msg-bubble">${text}</div>
+      <div class="msg-icon">${sender === 'bot' ? '🌿' : '👤'}</div>
+    `;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight; // Auto scroll to bottom
+  }
+
+  // Typing animation dikhane ka function
+  function showTyping() {
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'chat-typing';
+    typingDiv.innerHTML = '<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingDiv);
+    return typingDiv;
+  }
+
+  // "Enter" key se message send karne ka support
+  chatInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") sendMessage();
+  });
+</script>
+</body>
+</html>
